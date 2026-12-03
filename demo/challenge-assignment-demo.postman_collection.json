@@ -480,6 +480,52 @@
 			"response": []
 		},
 		{
+			"name": "49-client-delete-existing-challenge",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Defensive: a challenge left by a previous run would make 50 return 409.",
+							"// No assertion, so a 404 (nothing to delete) is fine."
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{CLIENT_ACCESS_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{AB_BASE_URL}}/challenge/v1/admin/namespaces/{{AB_NAMESPACE}}/challenges/custom-challenge",
+					"host": [
+						"{{AB_BASE_URL}}"
+					],
+					"path": [
+						"challenge",
+						"v1",
+						"admin",
+						"namespaces",
+						"{{AB_NAMESPACE}}",
+						"challenges",
+						"custom-challenge"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "50-client-create-assignment-rule",
 			"event": [
 				{
@@ -777,7 +823,7 @@
 			"response": []
 		},
 		{
-			"name": "91-client-delete-tied-challenge",
+			"name": "91-client-delete-challenge",
 			"event": [
 				{
 					"listen": "test",
@@ -804,7 +850,7 @@
 				"method": "DELETE",
 				"header": [],
 				"url": {
-					"raw": "{{AB_BASE_URL}}/challenge/v1/admin/namespaces/{{AB_NAMESPACE}}/challenges/custom-challenge/tied",
+					"raw": "{{AB_BASE_URL}}/challenge/v1/admin/namespaces/{{AB_NAMESPACE}}/challenges/custom-challenge",
 					"host": [
 						"{{AB_BASE_URL}}"
 					],
@@ -815,8 +861,7 @@
 						"namespaces",
 						"{{AB_NAMESPACE}}",
 						"challenges",
-						"custom-challenge",
-						"tied"
+						"custom-challenge"
 					]
 				}
 			},
